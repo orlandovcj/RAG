@@ -1,6 +1,6 @@
 # RAG Local - Retrieval-Augmented Generation
 
-Um projeto simples de **Retrieval-Augmented Generation (RAG)** que funciona completamente offline, permitindo fazer perguntas sobre documentos PDF utilizando modelos de IA locais.
+Um projeto de **Retrieval-Augmented Generation (RAG)** que funciona completamente offline, permitindo fazer perguntas sobre documentos PDF utilizando modelos de IA locais.
 
 ## O que o projeto faz
 
@@ -19,18 +19,18 @@ Um projeto simples de **Retrieval-Augmented Generation (RAG)** que funciona comp
 
 ## Dependências
 
-As dependências do projeto estão listadas em `requirements.txt`:
-
-- `langchain-community` - Integração com ferramentas de terceiros
-- `langchain-text-splitters` - Divisão de texto em chunks
-- `langchain-ollama` - Integração com Ollama para embeddings e LLM
-- `chromadb` - Banco de dados vetorial
-- `pypdf` - Processamento de PDFs
+```
+langchain-community==0.4.1
+langchain-text-splitters==1.1.2
+chromadb==1.5.8
+pypdf==6.10.2
+langchain-ollama==1.1.0
+```
 
 ## Pré-requisitos
 
 - **Python** 3.10+
-- **Ollama** instalado e executando (baixar em https://ollama.ai/)
+- **Ollama** instalado e executando (https://ollama.ai/)
 - Modelos Ollama baixados:
   - `nomic-embed-text` (para embeddings)
   - `phi3:mini` (para LLM)
@@ -40,3 +40,62 @@ As dependências do projeto estão listadas em `requirements.txt`:
 ```bash
 ollama pull nomic-embed-text
 ollama pull phi3:mini
+```
+
+## Instalação
+
+1. Clone o repositório:
+```bash
+git clone <repo-url>
+cd "RAG local"
+```
+
+2. Crie e ative o ambiente virtual:
+```bash
+python -m venv venv
+venv\Scripts\activate  # Windows
+# source venv/bin/activate  # Linux/Mac
+```
+
+3. Instale as dependências:
+```bash
+pip install -r requirements.txt
+```
+
+4. Certifique-se de que o Ollama está em execução:
+```bash
+ollama serve
+```
+
+## Como usar
+
+1. Place seu arquivo PDF na pasta do projeto e renomeie para `documento.pdf` (ou atualize o nome em `app.py`)
+
+2. Execute o aplicativo:
+```bash
+python app.py
+```
+
+3. O programa irá:
+   - Carregar o documento PDF
+   - Criar o banco vetorial
+   - Executar a pergunta definida no código
+   - Exibir a resposta no terminal
+
+## Customização
+
+Para fazer outras perguntas, edite a variável `query` em `app.py`:
+
+```python
+query = "Sua pergunta aqui"
+```
+
+## Limitações
+
+- O banco vetorial é recriado a cada execução (sem persistência)
+- Desempenho depende do hardware disponível
+- Modelos locais têm capacidade limitada comparado a APIs externas
+
+## Licença
+
+MIT
