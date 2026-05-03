@@ -1,8 +1,8 @@
 from langchain_community.document_loaders import PyPDFLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_community.embeddings import OllamaEmbeddings
 from langchain_community.vectorstores import Chroma
-from langchain_community.llms import Ollama
+from langchain_ollama import OllamaEmbeddings
+from langchain_ollama import OllamaLLM
 
 # 1. Carregar documento
 loader = PyPDFLoader("documento.pdf")
@@ -22,7 +22,7 @@ embeddings = OllamaEmbeddings(model="nomic-embed-text")
 db = Chroma.from_documents(chunks, embeddings)
 
 # 5. Criar LLM
-llm = Ollama(model="mistral")  # ou gemma4:e4b
+llm = OllamaLLM(model="phi3:mini")  
 
 # 6. Pergunta + recuperação
 query = "Qual é o tema principal do documento?"
